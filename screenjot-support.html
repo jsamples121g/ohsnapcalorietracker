@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support – ScreenJot</title>
+<meta name="description" content="Get help with ScreenJot, the screenshot app by Viewpoint Technologies LLC. Send a message to our support team.">
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --bg: #ffffff;
+    --text: #2c2c2c;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --section-bg: #f9fafb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  header {
+    text-align: center;
+    padding: 48px 24px 32px;
+    border-bottom: 3px solid var(--accent);
+    margin-bottom: 40px;
+  }
+  header h1 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  header .subtitle {
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  p { margin-bottom: 14px; }
+  a { color: var(--accent); }
+  form {
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 28px 0;
+  }
+  .field { margin-bottom: 20px; }
+  label {
+    display: block;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  label .optional {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+  }
+  textarea { min-height: 160px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  button {
+    display: inline-block;
+    padding: 12px 28px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover { background: #d13a54; }
+  button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 14px;
+    margin-bottom: 0;
+  }
+  .status {
+    display: none;
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 16px 20px;
+    margin: 18px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .status.visible { display: block; }
+  .status p:last-child { margin-bottom: 0; }
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 2px solid var(--border);
+    margin-top: 48px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 24px 16px 60px; }
+    header h1 { font-size: 1.6rem; }
+    form { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Support</h1>
+  <div class="subtitle">ScreenJot</div>
+</header>
+
+<p>Need help with ScreenJot, found a bug, or have a suggestion? Fill out the form below and we'll get back to you by email.</p>
+
+<form id="support-form" action="mailto:support@ohsnapcalorietracker.com" method="post" enctype="text/plain">
+  <div class="field">
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" autocomplete="name" required>
+  </div>
+
+  <div class="field">
+    <label for="topic">What do you need help with?</label>
+    <select id="topic" name="topic" required>
+      <option value="">Choose a topic…</option>
+      <option>Problem taking a screenshot</option>
+      <option>Finding or saving screenshots</option>
+      <option>Permissions or setup</option>
+      <option>Bug report</option>
+      <option>Feature request</option>
+      <option>Privacy question</option>
+      <option>Something else</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="device">Device and operating system <span class="optional">(optional)</span></label>
+    <input type="text" id="device" name="device" placeholder="e.g. MacBook Air, macOS 15">
+  </div>
+
+  <div class="field">
+    <label for="message">How can we help?</label>
+    <textarea id="message" name="message" required placeholder="Tell us what happened and what you expected to happen."></textarea>
+  </div>
+
+  <button type="submit">Send message</button>
+  <p class="hint">Sending opens your email app with your message filled in. Press send there to deliver it to our support team.</p>
+</form>
+
+<div class="status" id="status" role="status">
+  <p><strong>Almost done.</strong> Your email app should have opened with your message ready. Press send there to deliver it.</p>
+  <p>If nothing opened, email us directly at <a href="mailto:support@ohsnapcalorietracker.com">support@ohsnapcalorietracker.com</a>.</p>
+</div>
+
+<p>You can also reach us directly at <a href="mailto:support@ohsnapcalorietracker.com">support@ohsnapcalorietracker.com</a>. See our <a href="screenjot-privacy.html">Privacy Policy</a> for how ScreenJot handles your information.</p>
+
+<footer>
+  &copy; 2026 Viewpoint Technologies LLC. All rights reserved.
+</footer>
+
+</div>
+
+<script>
+  // Build a cleanly formatted email instead of the browser's raw text/plain form dump.
+  (function () {
+    var form = document.getElementById('support-form');
+    var status = document.getElementById('status');
+    var TO = 'support@ohsnapcalorietracker.com';
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.elements.name.value.trim();
+      var topic = form.elements.topic.value;
+      var device = form.elements.device.value.trim();
+      var message = form.elements.message.value.trim();
+
+      var subject = 'ScreenJot Support: ' + topic;
+      var body = message + '\n\n---\nName: ' + name +
+        (device ? '\nDevice: ' + device : '') +
+        '\nApp: ScreenJot';
+
+      window.location.href = 'mailto:' + TO +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      status.classList.add('visible');
+    });
+  })();
+</script>
+
+</body>
+</html>
